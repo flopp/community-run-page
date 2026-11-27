@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Lauf mit uns durch Freiburg: Late Night Run Club am Montag und freiburg.run Community Run am Donnerstag."
+      content="Lauf mit uns durch Freiburg: Late Night Run Club am Montag, freiburg.run Community Run am Donnerstag und Güterbahnhof Run am Freitag."
     />
     <title>freiburg.run Club</title>
     <link
@@ -28,8 +28,6 @@
     <script defer src="app.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Zum Inhalt springen</a>
-
     <header class="site-header">
       <nav class="container" aria-label="Hauptnavigation">
         <a class="wordmark" href="#start" aria-label="freiburg.run Community Startseite">
@@ -37,7 +35,6 @@
         </a>
         <ul class="nav-links">
           <li><a href="#runs">Die Runs</a></li>
-          <li><a href="#treffpunkt">Treffpunkt</a></li>
           <li><a href="#community">Community</a></li>
           <li><a href="#kontakt">Lauf mit</a></li>
         </ul>
@@ -49,17 +46,14 @@
         <div class="hero-copy">
           <h1 id="hero-title">Gute Beine.<br /><span>Gute Leute.</span></h1>
           <p class="hero-intro">
-            Zwei feste Lauftreffs, jede Woche neue Wege und immer ein Platz für dich.
+            Drei feste Lauftreffs, jede Woche neue Wege und immer ein Platz für dich.
             Komm mit uns raus — ganz ohne Startnummer.
           </p>
-          <div class="hero-actions">
-            <a role="button" class="contrast" href="#runs">Unsere Runs entdecken <span aria-hidden="true">↓</span></a>
-          </div>
         </div>
         <div class="hero-visual">
           <img
             class="hero-photo"
-            src="../data/running.jpg"
+            src="img/running.jpg"
             alt="Laufgruppe unterwegs im Abendlicht"
             fetchpriority="high"
           />
@@ -86,12 +80,6 @@
               </div>
               <div class="run-card-heading">
                 <h3>Late Night<br />Run Club</h3>
-                <img
-                  class="run-logo run-logo-night"
-                  src="../data/lnrc.jpg"
-                  alt="Late Night Run Club Logo"
-                  loading="lazy"
-                />
               </div>
               <p class="run-description">Wenn die Stadt leiser wird, drehen wir noch eine Runde.</p>
               <div class="run-stats">
@@ -114,11 +102,13 @@
               </div>
               <div
                 class="run-map"
-                id="night-route-map"
+                id="night-map"
                 role="application"
                 aria-label="Karte mit der Late Night Run Club Strecke rund um St. Ottilien"
               ></div>
-              <a class="card-link" href="#treffpunkt">Treffpunkt ansehen <span aria-hidden="true">↗</span></a>
+              <a class="card-link" href="https://maps.app.goo.gl/uWuFAWQL9YSi6MMc8" target="_blank" rel="noreferrer">
+                Treffpunkt: Sandfangbrücke an der Dreisam, Freiburg ↗
+              </a>
             </article>
 
             <article class="run-card run-card-day">
@@ -128,12 +118,6 @@
               </div>
               <div class="run-card-heading">
                 <h3>freiburg.run<br />Community Run</h3>
-                <img
-                  class="run-logo run-logo-community"
-                  src="../data/frcr.png"
-                  alt="freiburg.run Logo"
-                  loading="lazy"
-                />
               </div>
               <p class="run-description">Ein gemeinsamer Lauf zum Abschalten, Ankommen und Leute treffen.</p>
               <div class="run-stats">
@@ -159,59 +143,59 @@
               </div>
               <div
                 class="run-map"
-                id="community-route-map"
+                id="community-map"
                 role="application"
                 aria-label="Karte mit der freiburg.run Community Run Strecke durch Waldsee, Littenweiler und entlang der Dreisam"
               ></div>
-              <a class="card-link" href="#treffpunkt">Treffpunkt ansehen <span aria-hidden="true">↗</span></a>
+              <a class="card-link" href="https://maps.app.goo.gl/uWuFAWQL9YSi6MMc8" target="_blank" rel="noreferrer">
+                Treffpunkt: Sandfangbrücke an der Dreisam, Freiburg ↗
+              </a>
             </article>
-          </div>
-          <p class="runs-footnote">
-            Treffpunkt für beide Runs: Sandfangbrücke an der Dreisam.
-            <a href="https://maps.app.goo.gl/uWuFAWQL9YSi6MMc8" target="_blank" rel="noreferrer">In Google Maps öffnen ↗</a>
-          </p>
-        </div>
-      </section>
 
-      <section class="meet-section section-pad" id="treffpunkt" aria-labelledby="meet-title">
-        <div class="container meet-grid grid">
-          <div class="meet-copy">
-            <h2 id="meet-title">Wir treffen<br />uns an der Dreisam.</h2>
-            <p>
-              Los geht’s an der Sandfangbrücke an der Dreisam. Von hier aus laufen wir
-              gemeinsam los — mal Richtung St. Ottilien, mal einfach durch's Dreisamtal.
-            </p>
-            <div class="meeting-address">
-              <span class="pin-icon" aria-hidden="true">↘</span>
-              <div>
-                <strong>Sandfangbrücke</strong>
-                <span>Dreisam, Freiburg im Breisgau</span>
+            <article class="run-card run-card-friday">
+              <div class="run-card-top">
+                <span class="run-number">03 / FREITAG</span>
+                <span class="run-tag">Stadtteilerunde</span>
               </div>
-            </div>
-            <a
-              class="outline contrast"
-              role="button"
-              href="https://maps.app.goo.gl/uWuFAWQL9YSi6MMc8"
-              target="_blank"
-              rel="noreferrer"
-            >Route zum Treffpunkt <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="map-wrap">
-            <div id="meet-map" role="application" aria-label="Karte mit dem Treffpunkt Sandfangbrücke in Freiburg"></div>
-            <div class="map-caption"><span class="map-marker-dot" aria-hidden="true"></span> Hier starten wir gemeinsam</div>
-            <p class="map-note" id="map-status" aria-live="polite">
-              Die Karte markiert den Treffpunkt. Die jeweilige Laufroute wird nicht dargestellt.
-            </p>
+              <div class="run-card-heading">
+                <h3>Güterbahnhof<br />Lauftreff</h3>
+              </div>
+              <p class="run-description">Gemütlich durch den Stadtteil und Umgebung — das Tempo passen wir an die Gruppe an.</p>
+              <div class="run-stats">
+                <div><strong>19:00</strong><span>Uhr</span></div>
+                <div><strong>6-8</strong><span>km</span></div>
+                <div><strong>6:30</strong><span>ca. min/km</span></div>
+              </div>
+              <div class="run-card-details">
+                <p><span aria-hidden="true">↗</span> Neuer Run seit November 2026: Strecke, Termin und weitere Details können sich noch ändern</p>
+                <p>
+                  <span aria-hidden="true">↗</span> Geleitet von
+                  Florian (<a href="https://www.strava.com/athletes/11565561" target="_blank" rel="noreferrer">Strava-Profil ↗</a>)
+                </p>
+                <p><span aria-hidden="true">↗</span> Gemütliches Tempo, angepasst an die Teilnehmer:innen</p>
+                <p><span aria-hidden="true">↗</span> Durch den Stadtteil (und die Umgebung)</p>
+                <p><span aria-hidden="true">↗</span> Danach (optional): Getränke</p>
+              </div>
+              <div
+                class="run-map"
+                id="gueterbahnhof-map"
+                role="application"
+                aria-label="Karte mit der Treffpunkt des Güterbahnhof Lauftreffs"
+              ></div>
+              <a class="card-link" href="https://www.google.com/maps/search/?api=1&amp;query=48.013116%2C7.847621" target="_blank" rel="noreferrer">
+                Treffpunkt: Eugen-Martin-Straße 14 (gegenüber Siemens) ↗
+              </a>
+            </article>
           </div>
         </div>
       </section>
 
       <section class="weather-section" aria-labelledby="weather-title">
         <div class="container weather-inner grid">
-          <div class="weather-copy">
-            <h2 id="weather-title">☀ Laufwetter in Freiburg</h2>
+          <hgroup class="has-text-black">
+            <h2>☀ Laufwetter in Freiburg</h2>
             <p id="weather-status" aria-live="polite">Die Vorhersage für den nächsten Run wird geladen …</p>
-          </div>
+          </hgroup>
           <div class="weather-data grid" id="weather-data" hidden>
             <div><strong id="weather-day">—</strong><span>Nächster Run</span></div>
             <div><strong id="weather-temp">—</strong><span>Temperatur</span></div>
@@ -227,7 +211,7 @@
         <div class="container community-grid grid">
           <div class="community-photo-wrap">
             <img
-              src="../data/people1.jpg"
+              src="img/people1.jpg"
               alt="Die Community Run Gruppe trifft sich am Ufer der Dreisam"
               loading="lazy"
             />
@@ -240,10 +224,10 @@
               wechseln ganz entspannt zwischen Deutsch und Englisch.
             </p>
             <p>
-              Für beide Runs solltest du eine Stunde bzw. 10 km bei etwa 6:30 min/km
-              laufen können. Beim Late Night Run Club kommt dazu, dass du dich auf
-              hügeligen Strecken wohlfühlst. Wenn es dunkel ist, bring bitte eine
-              Stirnlampe mit.
+              Für die Runs solltest du etwa eine Stunde bei rund
+              6:30 min/km laufen können - natürlich passen wir das Tempo an die Gruppe an.
+              Beim Late Night Run Club kommt dazu, dass du dich auf hügeligen Strecken wohlfühlst.
+              Wenn es dunkel ist, bring bitte eine Stirnlampe mit.
             </p>
             <a role="button" class="contrast" href="#kontakt">Lern uns kennen <span aria-hidden="true">↓</span></a>
           </div>
@@ -261,7 +245,7 @@
           <div class="moments-grid grid">
             <figure class="moment-card moment-night">
               <img
-                src="../data/people2.jpg"
+                src="img/people2.jpg"
                 alt="Die Late Night Run Club Gruppe trifft sich nach einem Lauf am Abend"
                 loading="lazy"
               />
@@ -269,7 +253,7 @@
             </figure>
             <figure class="moment-card moment-pizza">
               <img
-                src="../data/pizza.jpg"
+                src="img/pizza.jpg"
                 alt="Pizza auf dem Tisch beim gemeinsamen Essen nach dem Lauf"
                 loading="lazy"
               />

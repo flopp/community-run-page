@@ -1,5 +1,4 @@
-const meetingPoint = [47.9918, 7.87989];
-const mapStatus = document.querySelector("#map-status");
+const weatherLocation = [47.9918, 7.87989];
 
 const communityTrack = [
   "sk|cHm`bo@NILAHCDb@Fh@BNBLf@pAn@~Ad@lALv@Rt@Bx@@bAAx@?dD@vCA|@?Z@J?BJAr@KTEbAQDAd@LTHXTrBt",
@@ -30,19 +29,6 @@ const nightTrack = [
 ].join("");
 
 if (typeof L !== "undefined") {
-  const map = L.map("meet-map", {
-    scrollWheelZoom: false,
-  }).setView(meetingPoint, 14);
-
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    maxZoom: 19,
-  }).addTo(map);
-
-  L.marker(meetingPoint)
-    .addTo(map)
-    .bindPopup("<strong>Sandfangbrücke</strong><br>Unser gemeinsamer Startpunkt");
-
   function decodeTrack(encoded) {
     const deltas = [];
     let index = 0;
@@ -75,30 +61,51 @@ if (typeof L !== "undefined") {
   }
 
   [
-    { id: "night-route-map", track: nightTrack, color: "#264b37" },
-    { id: "community-route-map", track: communityTrack, color: "#bd673d" },
-  ].forEach(({ id, track, color }) => {
-    const route = decodeTrack(track);
-    const routeMap = L.map(id, { scrollWheelZoom: false }).setView(route[0], 14);
+    { 
+      id: "night-map",
+      track: nightTrack,
+      color: "#264b37",
+      start: [47.991570, 7.879941],
+      start_desc: "Sandfangbrücke an der Dreisam"
+    },
+    { 
+      id: "community-map",
+      track: communityTrack,
+      color: "#bd673d",
+      start: [47.991570, 7.879941],
+      start_desc: "Sandfangbrücke an der Dreisam"
+    },
+    {
+      id: "gueterbahnhof-map",
+      color: "#bd673d",
+      start: [48.013116, 7.847621],
+      start_desc: "Eugen-Martin-Straße 14 (gegenüber Siemens)"
+    },
+  ].forEach(({ id, track, color, start, start_desc }) => {
+    const routeMap = L.map(id).setView(start, 14);
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       maxZoom: 19,
     }).addTo(routeMap);
 
-    const line = L.polyline(route, { color, weight: 4 }).addTo(routeMap);
-    L.circleMarker(route[0], {
+    const marker = L.circleMarker(start, {
       radius: 5,
       color: "#fffefa",
       weight: 2,
       fillColor: color,
       fillOpacity: 1,
     }).addTo(routeMap);
-    routeMap.fitBounds(line.getBounds(), { padding: [14, 14] });
+
+    marker.bindPopup("<strong>Treffpunkt</strong><br>" + start_desc);
+    
+    if (track) {
+      const route = decodeTrack(track);
+      const line = L.polyline(route, { color, weight: 4 }).addTo(routeMap);
+      routeMap.fitBounds(line.getBounds().extend(start || route[0]), { padding: [10, 10] });
+    }
   });
 } else {
-  mapStatus.textContent =
-    "Die interaktive Karte konnte nicht geladen werden. Nutze den Link zum Treffpunkt in Google Maps.";
   document.querySelectorAll(".run-map").forEach((routeMap) => {
     routeMap.textContent = "Die interaktive Streckenkarte konnte nicht geladen werden.";
   });
@@ -137,6 +144,7 @@ function getNextRun() {
   const runs = [
     { weekday: 1, hour: 20, minute: 30 },
     { weekday: 4, hour: 19, minute: 0 },
+    { weekday: 5, hour: 19, minute: 0 },
   ];
 
   const nextRuns = runs
@@ -181,8 +189,8 @@ function describeWeather(code) {
 async function loadWeather() {
   const run = getNextRun();
   const params = new URLSearchParams({
-    latitude: String(meetingPoint[0]),
-    longitude: String(meetingPoint[1]),
+    latitude: String(weatherLocation[0]),
+    longitude: String(weatherLocation[1]),
     hourly: "temperature_2m,precipitation_probability,weather_code",
     forecast_days: "7",
     timezone: "Europe/Berlin",
