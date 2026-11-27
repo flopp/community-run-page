@@ -189,10 +189,6 @@ p {
   background: var(--pico-secondary-background);
 }
 
-.run-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
 .run-card-top {
   display: flex;
   align-items: center;
@@ -525,15 +521,6 @@ p {
   color: color-mix(in srgb, var(--pico-primary-inverse) 72%, transparent);
 }
 
-.contact-doodle {
-  position: absolute;
-  right: 5%;
-  bottom: 2%;
-  color: color-mix(in srgb, var(--pico-color) 8%, transparent);
-  font-size: clamp(9rem, 22vw, 20rem);
-  line-height: 0.8;
-}
-
 .site-footer {
   padding-block: 25px;
   background: var(--pico-background-color);
@@ -560,10 +547,6 @@ p {
 }
 
 @media (max-width: 850px) {
-  .run-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .hero h1 {
     font-size: clamp(4rem, 9vw, 6rem);
   }
@@ -588,10 +571,6 @@ p {
 }
 
 @media (max-width: 620px) {
-  .run-grid {
-    grid-template-columns: 1fr;
-  }
-
   .hero {
     padding-top: 50px;
     padding-bottom: 50px;
