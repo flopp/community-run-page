@@ -19,6 +19,11 @@ Tech:
 * Maps: Leaflet + OSM
 * Weather forecast for runs: https://open-meteo.com/
 
+Apache caching is configured in `www/.htaccess` and requires `mod_headers` and
+`.htaccess` overrides to be enabled. HTML, CSS, and JavaScript are not cached;
+JPEG images are cached for one week. The local Python server does not apply
+`.htaccess` rules.
+
 Current page (that sbhould be replaced by the new single page website): https://freiburg.run/community-run/
 
 

@@ -1,0 +1,8 @@
+<FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate"
+    Header unset Expires
+</FilesMatch>
+
+<FilesMatch "\.jpe?g$">
+    Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
