@@ -142,9 +142,9 @@ function getNextRun() {
   const now = getBerlinDateParts(new Date());
   const today = weekdayNumbers[now.weekday];
   const runs = [
-    { weekday: 1, hour: 20, minute: 30 },
-    { weekday: 4, hour: 19, minute: 0 },
-    { weekday: 5, hour: 19, minute: 0 },
+    { name: "Late Night Run Club", weekday: 1, hour: 20, minute: 30 },
+    { name: "freiburg.run Community Run",weekday: 4, hour: 19, minute: 0 },
+    { name: "Güterbahnhof Lauftreff", weekday: 5, hour: 19, minute: 0 },
   ];
 
   const nextRuns = runs
@@ -212,9 +212,9 @@ async function loadWeather() {
     }
 
     const dateLabel = new Intl.DateTimeFormat("de-DE", {
-      weekday: "short",
+      weekday: "long",
       day: "numeric",
-      month: "short",
+      month: "long",
       timeZone: "UTC",
     }).format(new Date(`${run.date}T12:00:00Z`));
     const temperature = Math.round(forecast.hourly.temperature_2m[forecastIndex]);
@@ -222,11 +222,11 @@ async function loadWeather() {
     const condition = describeWeather(forecast.hourly.weather_code[forecastIndex]);
     const timeLabel = `${String(run.hour).padStart(2, "0")}:${String(run.minute).padStart(2, "0")}`;
 
-    document.querySelector("#weather-day").textContent = `${dateLabel}, ${timeLabel}`;
-    document.querySelector("#weather-temp").textContent = `${temperature} °C · ${condition}`;
+    document.querySelector("#weather-condition").textContent = `${condition}`;
+    document.querySelector("#weather-temp").textContent = `${temperature} °C`;
     document.querySelector("#weather-rain").textContent =
       precipitation === null ? "Keine Angabe" : `${precipitation} %`;
-    weatherStatus.textContent = "Vorhersage zum Start des nächsten Community-Runs.";
+    weatherStatus.textContent = `Vorhersage zum Start des nächsten Community-Runs "${run.name}" am ${dateLabel}, ${timeLabel} Uhr`;
     weatherData.hidden = false;
   } catch (error) {
     console.error("Die Wettervorhersage konnte nicht geladen werden.", error);
@@ -236,3 +236,19 @@ async function loadWeather() {
 }
 
 loadWeather();
+
+document.querySelectorAll(".unfold-button").forEach((button) => {
+  const content = document.getElementById(button.getAttribute("aria-controls"));
+
+  if (!content) {
+    console.error("Der Inhalt für den Aufklapp-Button konnte nicht gefunden werden.");
+    return;
+  }
+
+  button.addEventListener("click", () => {
+    const expanded = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!expanded));
+    button.textContent = expanded ? "Mehr anzeigen" : "Weniger anzeigen";
+    content.classList.toggle("is-expanded", !expanded);
+  });
+});

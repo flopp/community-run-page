@@ -30,10 +30,14 @@
   <body>
     <header class="site-header">
       <nav class="container" aria-label="Hauptnavigation">
-        <a class="wordmark" href="#start" aria-label="freiburg.run Community Startseite">
-          freiburg<span class="wordmark-run">.run Club</span>
-        </a>
-        <ul class="nav-links">
+        <ul>
+          <li>
+            <a class="wordmark" href="#start" aria-label="freiburg.run Community Startseite">
+              freiburg<span class="highlight">.run Club</span>
+            </a>
+          </li>
+        </ul>
+        <ul>
           <li><a href="#runs">Die Runs</a></li>
           <li><a href="#community">Community</a></li>
           <li><a href="#kontakt">Lauf mit</a></li>
@@ -42,12 +46,15 @@
     </header>
 
     <main id="main">
-      <section class="hero container grid" id="start" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <h1 id="hero-title">Gute Beine.<br /><span>Gute Leute.</span></h1>
-          <p class="hero-intro">
-            Drei feste Lauftreffs, jede Woche neue Wege und immer ein Platz für dich.
-            Komm mit uns raus — ganz ohne Startnummer.
+      <section class="has-padding grid" id="start" aria-labelledby="hero-title">
+        <div class="container">
+          <div class="grid">
+        <div class="section-header">
+          <h1 id="hero-title">freiburg.run Club.<br /><span class="highlight">Deine Lauf-Community.</span></h1>
+          <p>
+            Der freiburg.run Club ist eine offene Lauf-Community rund um den Freiburger Laufkalender <a href="https://freiburg.run">freiburg.run</a>.<br>
+            Jede:r ist willkommen - eine Mitgliedschaft gibt es nicht, der Club ist bewusst lose organisiert.<br>
+            Drei Club-Läufe pro Woche, bei denen Gemeinschaft und Austausch wichtiger sind als Training.
           </p>
         </div>
         <div class="hero-visual">
@@ -58,29 +65,30 @@
             fetchpriority="high"
           />
         </div>
+        </div>
+        </div>
       </section>
 
-      <section class="runs-section section-pad" id="runs" aria-labelledby="runs-title">
+      <section class="has-background-primary has-padding" id="runs" aria-labelledby="runs-title">
         <div class="container">
-          <div class="section-heading grid">
-            <div>
-              <h2 id="runs-title">Dein Wochenplan<br />hat jetzt Lauftermine.</h2>
-            </div>
-            <p class="section-intro">
+          <div class="grid section-header">
+            <h2><span class="highlight">Dein Wochenplan</span><br />hat jetzt Lauftermine.</h2>
+            <p>
               Regelmäßige Runs, entspannte Stimmung und Freiburg direkt vor der Haustür.
-              Such dir deinen Abend aus — oder komm einfach zu beiden.
+              Such dir deinen Abend aus — oder komm einfach zu allen.
             </p>
           </div>
 
-          <div class="run-grid grid">
-            <article class="run-card run-card-night">
+          <div class="grid">
+            <article class="run-card">
               <div class="run-card-top">
-                <span class="run-number">01 / MONTAG</span>
+                <span class="run-number">MONTAG</span>
                 <span class="run-tag">Ab in die Nacht</span>
               </div>
               <div class="run-card-heading">
                 <h3>Late Night<br />Run Club</h3>
               </div>
+              
               <p class="run-description">Wenn die Stadt leiser wird, drehen wir noch eine Runde.</p>
               <div class="run-stats">
                 <div><strong>20:30</strong><span>Uhr</span></div>
@@ -91,15 +99,16 @@
                 <p><span aria-hidden="true">↗</span> Läuft seit Juni 2026</p>
                 <p>
                   <span aria-hidden="true">↗</span> Geleitet von
-                  Jakob (<a href="https://www.strava.com/athletes/84573766" target="_blank" rel="noreferrer">Strava-Profil ↗</a>)
+                  Jakob (<a href="https://www.strava.com/athletes/84573766" target="_blank" rel="noreferrer">Strava-Profil</a>)
                 </p>
                 <p>
                   <span aria-hidden="true">↗</span>
-                  <a href="https://www.instagram.com/freiburglatenightrunclub/" target="_blank" rel="noreferrer">Instagram: @freiburglatenightrunclub ↗</a>
+                  <a href="https://www.instagram.com/freiburglatenightrunclub/" target="_blank" rel="noreferrer">Instagram: @freiburglatenightrunclub</a>
                 </p>
                 <p><span aria-hidden="true">↗</span> Hügelig durch den Wald rund um St. Ottilien · ca. 200 hm</p>
                 <p><span aria-hidden="true">↗</span> Danach (meistens): Getränke am Treffpunkt</p>
               </div>
+              <footer>
               <div
                 class="run-map"
                 id="night-map"
@@ -109,16 +118,18 @@
               <a class="card-link" href="https://maps.app.goo.gl/uWuFAWQL9YSi6MMc8" target="_blank" rel="noreferrer">
                 Treffpunkt: Sandfangbrücke an der Dreisam, Freiburg ↗
               </a>
+              </footer>
             </article>
 
-            <article class="run-card run-card-day">
-              <div class="run-card-top">
-                <span class="run-number">02 / DONNERSTAG</span>
+            <article class="run-card has-background-primary">
+              <div>
+                <span class="run-number">DONNERSTAG</span>
                 <span class="run-tag">Feierabendrunde</span>
               </div>
-              <div class="run-card-heading">
+              <div>
                 <h3>freiburg.run<br />Community Run</h3>
               </div>
+              
               <p class="run-description">Ein gemeinsamer Lauf zum Abschalten, Ankommen und Leute treffen.</p>
               <div class="run-stats">
                 <div><strong>19:00</strong><span>Uhr</span></div>
@@ -129,16 +140,16 @@
                 <p><span aria-hidden="true">↗</span> Läuft seit August 2025</p>
                 <p>
                   <span aria-hidden="true">↗</span> Geleitet von
-                  Florian (<a href="https://www.strava.com/athletes/11565561" target="_blank" rel="noreferrer">Strava-Profil ↗</a>)
+                  Florian (<a href="https://www.strava.com/athletes/11565561" target="_blank" rel="noreferrer">Strava-Profil</a>)
                 </p>
                 <p>
                   <span aria-hidden="true">↗</span> Ein Spin-off des
-                  <a href="https://freiburg.run/" target="_blank" rel="noreferrer">freiburg.run Laufkalenders ↗</a>
+                  <a href="https://freiburg.run/" target="_blank" rel="noreferrer">freiburg.run Laufkalenders</a>
                 </p>
                 <p><span aria-hidden="true">↗</span> Flach durch Waldsee, Littenweiler & Ebnet, an der Dreisam entlang</p>
                 <p>
                   <span aria-hidden="true">↗</span> Danach (optional):
-                  <a href="https://www.colosseo-freiburg.de/" target="_blank" rel="noreferrer">Pizza im Colosseo ↗</a>
+                  <a href="https://www.colosseo-freiburg.de/" target="_blank" rel="noreferrer">Pizza im Colosseo</a>
                 </p>
               </div>
               <div
@@ -152,27 +163,26 @@
               </a>
             </article>
 
-            <article class="run-card run-card-friday">
+            <article class="run-card has-background-secondary">
               <div class="run-card-top">
-                <span class="run-number">03 / FREITAG</span>
+                <span class="run-number">FREITAG</span>
                 <span class="run-tag">Stadtteilerunde</span>
               </div>
               <div class="run-card-heading">
                 <h3>Güterbahnhof<br />Lauftreff</h3>
               </div>
-              <p class="run-description">Gemütlich durch den Stadtteil und Umgebung — das Tempo passen wir an die Gruppe an.</p>
+              <p class="run-description">Gemütlich durch den neuen Stadtteil und Umgebung.</p>
               <div class="run-stats">
                 <div><strong>19:00</strong><span>Uhr</span></div>
                 <div><strong>6-8</strong><span>km</span></div>
-                <div><strong>6:30</strong><span>ca. min/km</span></div>
+                <div><strong>6:30</strong><span>min/km</span></div>
               </div>
               <div class="run-card-details">
                 <p><span aria-hidden="true">↗</span> Neuer Run seit November 2026: Strecke, Termin und weitere Details können sich noch ändern</p>
                 <p>
                   <span aria-hidden="true">↗</span> Geleitet von
-                  Florian (<a href="https://www.strava.com/athletes/11565561" target="_blank" rel="noreferrer">Strava-Profil ↗</a>)
+                  Florian (<a href="https://www.strava.com/athletes/11565561" target="_blank" rel="noreferrer">Strava-Profil</a>)
                 </p>
-                <p><span aria-hidden="true">↗</span> Gemütliches Tempo, angepasst an die Teilnehmer:innen</p>
                 <p><span aria-hidden="true">↗</span> Durch den Stadtteil (und die Umgebung)</p>
                 <p><span aria-hidden="true">↗</span> Danach (optional): Getränke</p>
               </div>
@@ -190,110 +200,185 @@
         </div>
       </section>
 
-      <section class="weather-section" aria-labelledby="weather-title">
-        <div class="container weather-inner grid">
-          <hgroup class="has-text-black">
-            <h2>☀ Laufwetter in Freiburg</h2>
-            <p id="weather-status" aria-live="polite">Die Vorhersage für den nächsten Run wird geladen …</p>
-          </hgroup>
-          <div class="weather-data grid" id="weather-data" hidden>
-            <div><strong id="weather-day">—</strong><span>Nächster Run</span></div>
-            <div><strong id="weather-temp">—</strong><span>Temperatur</span></div>
-            <div><strong id="weather-rain">—</strong><span>Regenrisiko</span></div>
+      <section class="has-padding">
+          <div class="container">
+              <h2 class="has-text-center">☀ Laufwetter in Freiburg</h2>
+              <div class="grid">
+                  <p id="weather-status">
+                      Die Vorhersage für den nächsten Run wird geladen …
+                  </p>
+                  <div class="weather-data grid has-text-center" id="weather-data" hidden>
+                      <div>
+                          <strong id="weather-condition">—</strong>
+                          <span>Wetter</span>
+                      </div>
+                      <div>
+                          <strong id="weather-temp">—</strong>
+                          <span>Temperatur</span>
+                      </div>
+                      <div>
+                          <strong id="weather-rain">—</strong>
+                          <span>Regenrisiko</span>
+                      </div>
+                  </div>
+              </div>
+              <div class="weather-source has-padding">
+                  Wetterdaten von <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>
+              </div>
           </div>
-          <a class="weather-source" href="https://open-meteo.com/" target="_blank" rel="noreferrer">
-            Wetterdaten von Open-Meteo ↗
-          </a>
-        </div>
       </section>
 
-      <section class="community-section section-pad" id="community" aria-labelledby="community-title">
-        <div class="container community-grid grid">
-          <div class="community-photo-wrap">
-            <img
-              src="img/people1.jpg"
-              alt="Die Community Run Gruppe trifft sich am Ufer der Dreisam"
-              loading="lazy"
-            />
+      <section class="has-padding has-background-primary" id="community">
+          <div class="container">
+              <div class="grid">
+                  <div class="community-photo-wrap">
+                      <img
+                        src="img/people1.jpg"
+                        alt="Die Community Run Gruppe trifft sich am Ufer der Dreisam"
+                        loading="lazy"
+                      />
+                  </div>
+                  <div class="section-header">
+                      <h2>Dein Tempo.<br />Deine Leute.</h2>
+                      <p>
+                        Meistens sind wir etwa zehn Läufer:innen: ein paar Stammgäste und immer
+                        wieder neue Gesichter. Viele sprechen Englisch — wir sind bilingual und
+                        wechseln ganz entspannt zwischen Deutsch und Englisch.
+                      </p>
+                      <p>
+                        Für die Runs solltest du etwa eine Stunde bei rund
+                        6:30 min/km laufen können - natürlich passen wir das Tempo an die Gruppe an.
+                        Beim Late Night Run Club kommt dazu, dass du dich auf hügeligen Strecken wohlfühlst.
+                        Wenn es dunkel ist, bring bitte eine Stirnlampe mit.
+                      </p>
+                  </div>
+              </div>
           </div>
-          <div class="community-copy">
-            <h2 id="community-title">Dein Tempo.<br />Deine Leute.</h2>
-            <p>
-              Meistens sind wir etwa zehn Läufer:innen: ein paar Stammgäste und immer
-              wieder neue Gesichter. Viele sprechen Englisch — wir sind bilingual und
-              wechseln ganz entspannt zwischen Deutsch und Englisch.
-            </p>
-            <p>
-              Für die Runs solltest du etwa eine Stunde bei rund
-              6:30 min/km laufen können - natürlich passen wir das Tempo an die Gruppe an.
-              Beim Late Night Run Club kommt dazu, dass du dich auf hügeligen Strecken wohlfühlst.
-              Wenn es dunkel ist, bring bitte eine Stirnlampe mit.
-            </p>
-            <a role="button" class="contrast" href="#kontakt">Lern uns kennen <span aria-hidden="true">↓</span></a>
-          </div>
-        </div>
       </section>
 
-      <section class="moments-section section-pad" aria-labelledby="moments-title">
+      <section id="kontakt" class="has-padding">
+          <div class="container">
+              <div class="grid">
+              <div>
+                  <div class="section-header">
+                      <h2 id="contact-title">Noch Fragen?<br /><span class="highlight">Wir sind da.</span></h2>
+                      <p>Meld dich, folge uns oder komm einfach zu einem Lauf.</p>
+                  </div>
+
+                  <p>
+                    Wir sind auf vielen Plattformen erreichbar: auf Instagram gibt es Bilder zu unseren Läufen und Hinweise zu lokalen Lauf-Veranstaltungen, auf Strava findest du unsere Club-Events inklusive Strecken-Informationen, per WhatsApp kannst du direkt mit uns chatten.
+                  </p>
+              
+                  <div class="grid">
+                      <a role="button" class="secondary" href="https://chat.whatsapp.com/EeabTc7A8B2CAHQxQyGTH8" target="_blank" rel="noreferrer">
+                          WhatsApp
+                      </a>
+                      <a role="button" class="secondary" href="https://www.instagram.com/freiburg.run/" target="_blank" rel="noreferrer">
+                          Instagram
+                      </a>
+                      <a role="button" class="secondary" href="https://www.strava.com/clubs/freiburg-run" target="_blank" rel="noreferrer">
+                          Strava-Club
+                      </a>
+                      <a role="button" class="secondary" href="mailto:mail@freiburg.run">
+                          E-Mail
+                      </a>
+                  </div>
+              </div>
+              <div>
+                <img src="img/sticker.jpg" alt="freiburg.run Sticker" />
+              </div>
+              </div>
+          </div>
+      </section>
+    
+    <section class="has-padding has-background-primary">
         <div class="container">
-          <div class="moments-heading grid">
-            <div>
-              <h2 id="moments-title">Laufen. Zusammenkommen.<br />Noch ein bisschen bleiben.</h2>
-            </div>
-            <p>Gute Runden sind schön. Gute Gesellschaft danach auch.</p>
-          </div>
-          <div class="moments-grid grid">
-            <figure class="moment-card moment-night">
-              <img
-                src="img/people2.jpg"
-                alt="Die Late Night Run Club Gruppe trifft sich nach einem Lauf am Abend"
-                loading="lazy"
-              />
-              <figcaption><span>01 / RUN CLUB</span> Zusammen durch die Nacht.</figcaption>
-            </figure>
-            <figure class="moment-card moment-pizza">
-              <img
-                src="img/pizza.jpg"
-                alt="Pizza auf dem Tisch beim gemeinsamen Essen nach dem Lauf"
-                loading="lazy"
-              />
-              <figcaption><span>02 / OPTIONALER AUSKLANG</span> Die Runde ist gelaufen. Die Pizza wartet.</figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
+            <div class="grid">
+                <div>
+                    <h2>Impressum</h2>
+                    <address>
+                        Florian Pigorsch<br>
+                        Freiladestraße 6<br>
+                        79108 Freiburg
+                    </address>
+                    <h3>Kontakt</h3>
+                    <p>
+                        Telefon: <a href="tel:+4915128942342">015128942342</a><br>
+                        E-Mail: <a href="mailto:mail@florian-pigorsch.de">mail@florian-pigorsch.de</a>
+                    </p>
+                </div>
+                <div>
+                    <div class="unfoldable" id="privacy-content">
+                        <h2>Datenschutz</h2>
+                        <p>
+                            Diese Website setzt keine Cookies.
+                        </p>
+                        <p>
+                            Für die Kartenkacheln wird eine Verbindung zu OpenStreetMap hergestellt. Dabei kann unter anderem Ihre IP-Adresse an OpenStreetMap übertragen werden. Weitere Informationen finden Sie in der <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung der OpenStreetMap Foundation</a>.
+                        </p>
+                        <p>
+                            Externe Links, etwa zu Google Maps, werden erst geöffnet, wenn Sie sie anklicken. Für die Datenverarbeitung auf den verlinkten Seiten sind deren Anbieter verantwortlich.
+                        </p>
+                    </div>
+                    <button class="unfold-button secondary" type="button" aria-expanded="false" aria-controls="privacy-content">
+                      Mehr anzeigen
+                    </button>
+                </div>
+                <div>
+                  <div class="unfoldable" id="terms-content">
+                    <h2>Haftungsausschluss & Teilnahmebedingungen</h2>
 
-      <section class="contact-section section-pad" id="kontakt" aria-labelledby="contact-title">
-        <div class="container contact-inner">
-          <h2 id="contact-title">Noch Fragen?<br /><span>Wir sind da.</span></h2>
-          <p class="contact-intro">Meld dich, folge uns oder komm einfach am Treffpunkt vorbei.</p>
-          <div class="contact-links grid">
-            <a role="button" class="secondary" href="https://chat.whatsapp.com/EeabTc7A8B2CAHQxQyGTH8" target="_blank" rel="noreferrer">
-              WhatsApp ↗
-            </a>
-            <a role="button" class="secondary" href="https://www.instagram.com/freiburg.run/" target="_blank" rel="noreferrer">
-              Instagram ↗
-            </a>
-            <a role="button" class="secondary" href="https://www.strava.com/athletes/11565561" target="_blank" rel="noreferrer">
-              Strava ↗
-            </a>
-            <a role="button" class="secondary" href="mailto:mail@freiburg.run">
-              E-Mail ↗
-            </a>
-          </div>
-        </div>
-      </section>
+                    <h3>1. Allgemeines / Charakter der Veranstaltung</h3>
+                    <p>
+                    Die Lauf-Angebote sind keine offizielle Wettkampfveranstaltungen, sondern privater Lauftreffs.
+                    <br>
+                    Die Teilnahme erfolgt ausschließlich auf eigene Gefahr und Verantwortung.
+                    <br>
+                    Die Initiator:innen / Organisator:innen werden im Folgenden „Veranstalter“ genannt.
+                    </p>
+
+                    <h3>2. Risikoübernahme & Versicherung</h3>
+                    <p>
+                    Der Veranstalter stellt keinen Versicherungsschutz für Teilnehmende. Das bedeutet, dass weder Unfall-, Kranken- noch Haftpflichtversicherung durch den Veranstalter garantiert wird.
+                    <br>
+                    Alle Hinweise, Anweisungen, Trainingsvorschläge und Streckenführungen erfolgen auf eigenes Risiko.
+                    <br>
+                    Jeder/jede Teilnehmende versichert, dass der eigene Gesundheitszustand eine Teilnahme erlaubt und übernimmt die Verantwortung, vor der Teilnahme ggf. ärztlichen Rat einzuholen.
+                    </p>
+
+                    <h3>3. Haftung</h3>
+                    <p>
+                    Der Veranstalter haftet nicht für Schäden, Verletzungen oder Verlust, die im Zusammenhang mit der Teilnahme entstehen, sofern diese nicht vorsätzlich oder grob fahrlässig herbeigeführt wurden.
+                    <br>
+                    Dies gilt auch für durch Dritte oder andere Teilnehmende verursachte Schäden, soweit keine grobe Fahrlässigkeit oder Vorsatz vorliegt.
+                    <br>
+                    Der Veranstalter übernimmt keine Haftung für mitgebrachte Gegenstände oder persönliche Sachen.
+                    </p>
+
+                    <h3>4. Bild- / Videoaufnahmen und Veröffentlichung</h3>
+                    <p>
+                    Es können während der Veranstaltung Foto- und Videoaufnahmen gemacht werden.
+                    <br>
+                    Diese Aufnahmen dürfen auf der Website freiburg.run, in sozialen Medien und für Öffentlichkeitsarbeit veröffentlicht werden. Wer nicht fotografiert oder gefilmt werden möchte bzw. nicht mit Veröffentlichung einverstanden ist, kann jederzeit Widerspruch einlegen – vor Ort oder per E-Mail.
+                    </p>
+                    
+                  </div>
+                  <button class="unfold-button secondary" type="button" aria-expanded="false" aria-controls="terms-content">
+                      Mehr anzeigen
+                  </button>
+                </div>
+              </div>
+           </div>
+        </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner grid">
-        <a class="wordmark footer-wordmark" href="#start">
-          <span class="wordmark-dot" aria-hidden="true"></span>
-          freiburg<span class="wordmark-run">.run</span>
-        </a>
-        <p>Ein privater Lauftreff — keine Wettkampfveranstaltung. Teilnahme auf eigene Gefahr und Verantwortung.</p>
-        <a href="#start">Zurück nach oben ↑</a>
-      </div>
+    <footer>
+        <div class="container grid">
+            <a class="wordmark" href="#start">
+                freiburg<span class="highlight">.run Club</span>
+            </a>
+            <a href="#start">Zurück nach oben ↑</a>
+        </div>
     </footer>
   </body>
 </html>
