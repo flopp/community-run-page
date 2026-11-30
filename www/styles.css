@@ -8,7 +8,6 @@ a {
 }
 
 section {
-  xx-border: 1px solid white;
   padding: var(--pico-spacing);
 }
 
@@ -16,7 +15,7 @@ section {
   margin-bottom: var(--pico-spacing);
 }
 .section-header h1 {
-  font-size: 5rem;
+  font-size: 3rem;
 }
 .section-header h2 {
   font-size: 3rem;
