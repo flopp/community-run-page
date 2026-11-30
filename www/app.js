@@ -252,3 +252,52 @@ document.querySelectorAll(".unfold-button").forEach((button) => {
     content.classList.toggle("is-expanded", !expanded);
   });
 });
+
+// COUNTER
+const visitorHistory = document.querySelector("#visitor-count-history");
+if (visitorHistory) {
+  const counterReadOnlyStorageKey = "counter-read-only";
+  let counterReadOnly = false;
+  try {
+    counterReadOnly = window.localStorage.getItem(counterReadOnlyStorageKey) === "true";
+  } catch (error) {
+    console.warn("Besucherzähler konnte den lokalen Speicher nicht lesen.", error);
+  }
+
+  if (window.location.hash === "#count") {
+    alert("ACTIVATE visitor counter.");
+    counterReadOnly = false;
+  } else if (window.location.hash === "#nocount") {
+    alert("DEACTIVATE visitor counter.");
+    counterReadOnly = true;
+  }
+  try {
+    window.localStorage.setItem(counterReadOnlyStorageKey, String(counterReadOnly));
+  } catch (error) {
+    console.warn("Besucherzähler konnte den lokalen Speicher nicht schreiben.", error);
+  }
+
+
+  const counterUrl = counterReadOnly ? "counter.php?readOnly=1" : "counter.php";
+  fetch(counterUrl, { cache: "no-store" })
+    .then((response) => {
+      if (!response.ok) {
+        throw new Error(`Besucherzähler konnte nicht geladen werden (HTTP ${response.status}).`);
+      }
+      return response.json();
+    })
+    .then((counts) => {
+      if (!Array.isArray(counts.dailyCounts) ||
+        counts.dailyCounts.some((day) =>
+          !day || !Number.isSafeInteger(day.count) || day.count < 0
+        )) {
+        throw new Error("Der Besucherzähler hat eine ungültige Antwort geliefert.");
+      }
+
+      visitorHistory.textContent = counts.dailyCounts.map(({ count }) => count).join(" ");
+    })
+    .catch((error) => {
+      console.error(error);
+      visitorHistory.textContent = "nicht verfügbar";
+    });
+}
