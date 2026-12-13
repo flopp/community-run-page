@@ -80,20 +80,20 @@ section {
 
 .run-stats {
   display: flex;
-  gap: 16px;
+  justify-content: space-between;
+  gap: 1em;
   padding-block: 15px;
   border-top: 1px solid var(--pico-muted-border-color);
   border-bottom: 1px solid var(--pico-muted-border-color);
 }
 
 .run-stats > div {
-  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 .run-stats strong {
   display: block;
-  font-size: 1.22rem;
-  letter-spacing: -0.04em;
 }
 
 .run-stats span {
@@ -114,8 +114,6 @@ section {
 
 .weather-label {
   color: var(--pico-muted-color);
-}
-.weather-data {
 }
 .weather-source {
   margin-top: var(--pico-spacing);
