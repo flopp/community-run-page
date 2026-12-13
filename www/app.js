@@ -111,8 +111,11 @@ if (typeof L !== "undefined") {
   });
 }
 
-const weatherStatus = document.querySelector("#weather-status");
-const weatherData = document.querySelector("#weather-data");
+const runs = [
+  { id: "night", name: "Late Night Run Club", weekday: 1, hour: 20, minute: 30 },
+  { id: "community", name: "freiburg.run Community Run", weekday: 4, hour: 19, minute: 0 },
+  { id: "gueterbahnhof", name: "Güterbahnhof Lauftreff", weekday: 5, hour: 19, minute: 0 },
+];
 
 const weekdayNumbers = {
   Mon: 1,
@@ -138,37 +141,26 @@ function getBerlinDateParts(date) {
   return Object.fromEntries(parts.map(({ type, value }) => [type, value]));
 }
 
-function getNextRun() {
+function getNextRunOccurrence(run) {
   const now = getBerlinDateParts(new Date());
   const today = weekdayNumbers[now.weekday];
-  const runs = [
-    { name: "Late Night Run Club", weekday: 1, hour: 20, minute: 30 },
-    { name: "freiburg.run Community Run",weekday: 4, hour: 19, minute: 0 },
-    { name: "Güterbahnhof Lauftreff", weekday: 5, hour: 19, minute: 0 },
-  ];
 
-  const nextRuns = runs
-    .map((run) => {
-      let daysAhead = (run.weekday - today + 7) % 7;
-      const hasPassedToday =
-        daysAhead === 0 &&
-        (Number(now.hour) > run.hour ||
-          (Number(now.hour) === run.hour && Number(now.minute) >= run.minute));
+  let daysAhead = (run.weekday - today + 7) % 7;
+  const hasPassedToday =
+    daysAhead === 0 &&
+    (Number(now.hour) > run.hour ||
+      (Number(now.hour) === run.hour && Number(now.minute) >= run.minute));
 
-      if (hasPassedToday) daysAhead = 7;
+  if (hasPassedToday) daysAhead = 7;
 
-      const date = new Date(Date.UTC(Number(now.year), Number(now.month) - 1, Number(now.day)));
-      date.setUTCDate(date.getUTCDate() + daysAhead);
+  const date = new Date(Date.UTC(Number(now.year), Number(now.month) - 1, Number(now.day)));
+  date.setUTCDate(date.getUTCDate() + daysAhead);
 
-      return {
-        ...run,
-        date: date.toISOString().slice(0, 10),
-        daysAhead,
-      };
-    })
-    .sort((a, b) => a.daysAhead - b.daysAhead || a.hour - b.hour);
-
-  return nextRuns[0];
+  // Formatted: "Montag, 01.01.2024, 19:00 Uhr"
+  const weekdays = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+  const weekday = weekdays[date.getUTCDay()];
+  const dateFormatted = `${weekday}, ${String(date.getUTCDate()).padStart(2, "0")}.${String(date.getUTCMonth() + 1).padStart(2, "0")}.${date.getUTCFullYear()}, ${String(run.hour).padStart(2, "0")}:${String(run.minute).padStart(2, "0")} Uhr`;
+  return { dateFormatted: dateFormatted, date: date.toISOString().slice(0, 10) };
 }
 
 function describeWeather(code) {
@@ -186,8 +178,17 @@ function describeWeather(code) {
   return "Wetter wechselhaft";
 }
 
+function setWeatherText(run, date, text) {
+  const element = document.querySelector(`#weather-${run.id}`);
+  if (element) {
+    const label = element.querySelector(".weather-label");
+    const data = element.querySelector(".weather-data");
+    if (label) label.textContent = `Wettervorhersage für ${date}`;
+    if (data) data.textContent = text;
+  }
+}
+
 async function loadWeather() {
-  const run = getNextRun();
   const params = new URLSearchParams({
     latitude: String(weatherLocation[0]),
     longitude: String(weatherLocation[1]),
@@ -203,35 +204,31 @@ async function loadWeather() {
     }
 
     const forecast = await response.json();
-    const forecastIndex = forecast.hourly.time.indexOf(
-      `${run.date}T${String(run.hour).padStart(2, "0")}:00`,
-    );
 
-    if (forecastIndex === -1) {
-      throw new Error("Forecast for the next run is not available");
-    }
+    runs.forEach((run) => {
+      const next = getNextRunOccurrence(run);
+      const forecastIndex = forecast.hourly.time.indexOf(
+        `${next.date}T${String(run.hour).padStart(2, "0")}:00`,
+      );
 
-    const dateLabel = new Intl.DateTimeFormat("de-DE", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      timeZone: "UTC",
-    }).format(new Date(`${run.date}T12:00:00Z`));
-    const temperature = Math.round(forecast.hourly.temperature_2m[forecastIndex]);
-    const precipitation = forecast.hourly.precipitation_probability[forecastIndex];
-    const condition = describeWeather(forecast.hourly.weather_code[forecastIndex]);
-    const timeLabel = `${String(run.hour).padStart(2, "0")}:${String(run.minute).padStart(2, "0")}`;
+      if (forecastIndex === -1) {
+        setWeatherText(run, next.dateFormatted, "Keine Wettervorhersage verfügbar");
+        return;
+      }
 
-    document.querySelector("#weather-condition").textContent = `${condition}`;
-    document.querySelector("#weather-temp").textContent = `${temperature} °C`;
-    document.querySelector("#weather-rain").textContent =
-      precipitation === null ? "Keine Angabe" : `${precipitation} %`;
-    weatherStatus.textContent = `Vorhersage zum Start des nächsten Community-Runs "${run.name}" am ${dateLabel}, ${timeLabel} Uhr`;
-    weatherData.hidden = false;
+      const temperature = Math.round(forecast.hourly.temperature_2m[forecastIndex]);
+      const precipitation = forecast.hourly.precipitation_probability[forecastIndex];
+      const condition = describeWeather(forecast.hourly.weather_code[forecastIndex]);
+      const rain =
+        precipitation === null ? "Regenrisiko unbekannt" : `${precipitation} % Regenrisiko`;
+
+      setWeatherText(run, next.dateFormatted, `${condition} · ${temperature} °C · ${rain}`);
+    });
   } catch (error) {
     console.error("Die Wettervorhersage konnte nicht geladen werden.", error);
-    weatherStatus.textContent =
-      "Die Vorhersage ist gerade nicht verfügbar. Bitte versuch es später noch einmal.";
+    runs.forEach((run) => {
+      setWeatherText(run, "den nächsten Termin", "Wettervorhersage gerade nicht verfügbar");
+    });
   }
 }
 

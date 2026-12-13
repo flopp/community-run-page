@@ -38,7 +38,7 @@
           </li>
         </ul>
         <ul>
-          <li><a href="#runs">Die Läufe</a></li>
+          <li><a href="#runs">Läufe</a></li>
           <li><a href="#community">Community</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
@@ -94,6 +94,7 @@
               
               <p class="run-description">Wenn die Stadt leiser wird, drehen wir noch eine Runde.</p>
               <div class="run-stats">
+                <div><strong>Montag</strong><span>Tag</span></div>
                 <div><strong>20:30</strong><span>Uhr</span></div>
                 <div><strong>10</strong><span>km</span></div>
                 <div><strong>6:30</strong><span>min/km</span></div>
@@ -122,6 +123,11 @@
                 Treffpunkt: Sandfangbrücke an der Dreisam, Freiburg ↗
               </a>
               </footer>
+              <hr />
+              <p class="run-weather" id="weather-night">
+                <span class="weather-label">Wettervorhersage für den nächsten Termin</span><br>
+                <span class="weather-data">wird geladen ...</span>
+              </p>
             </article>
 
             <article class="run-card has-background-primary">
@@ -135,6 +141,7 @@
               
               <p class="run-description">Ein gemeinsamer Lauf zum Abschalten, Ankommen und Leute treffen.</p>
               <div class="run-stats">
+                <div><strong>Donnerstag</strong><span>Tag</span></div>
                 <div><strong>19:00</strong><span>Uhr</span></div>
                 <div><strong>8</strong><span>km</span></div>
                 <div><strong>6:30</strong><span>min/km</span></div>
@@ -164,6 +171,11 @@
               <a class="card-link" href="https://maps.app.goo.gl/uWuFAWQL9YSi6MMc8" target="_blank" rel="noreferrer">
                 Treffpunkt: Sandfangbrücke an der Dreisam, Freiburg ↗
               </a>
+              <hr />
+              <p class="run-weather" id="weather-community">
+                <span class="weather-label">Wettervorhersage für den nächsten Termin</span><br>
+                <span class="weather-data">wird geladen ...</span>
+              </p>
             </article>
 
             <article class="run-card has-background-secondary">
@@ -176,6 +188,7 @@
               </div>
               <p class="run-description">Gemütlich durch den neuen Stadtteil und Umgebung.</p>
               <div class="run-stats">
+                <div><strong>Freitag</strong><span>Tag</span></div>
                 <div><strong>19:00</strong><span>Uhr</span></div>
                 <div><strong>6-8</strong><span>km</span></div>
                 <div><strong>6:30</strong><span>min/km</span></div>
@@ -198,37 +211,18 @@
               <a class="card-link" href="https://www.google.com/maps/search/?api=1&amp;query=48.013116%2C7.847621" target="_blank" rel="noreferrer">
                 Treffpunkt: Eugen-Martin-Straße 14 (gegenüber Siemens) ↗
               </a>
+              <hr />
+              <p class="run-weather" id="weather-gueterbahnhof">
+                <span class="weather-label">Wettervorhersage für den nächsten Termin</span><br>
+                <span class="weather-data">wird geladen ...</span>
+              </p>
             </article>
           </div>
-        </div>
-      </section>
 
-      <section class="has-padding">
-          <div class="container">
-              <h2 class="has-text-center">☀ Laufwetter in Freiburg</h2>
-              <div class="grid">
-                  <p id="weather-status">
-                      Die Vorhersage für den nächsten Run wird geladen …
-                  </p>
-                  <div class="weather-data grid has-text-center" id="weather-data" hidden>
-                      <div>
-                          <strong id="weather-condition">—</strong>
-                          <span>Wetter</span>
-                      </div>
-                      <div>
-                          <strong id="weather-temp">—</strong>
-                          <span>Temperatur</span>
-                      </div>
-                      <div>
-                          <strong id="weather-rain">—</strong>
-                          <span>Regenrisiko</span>
-                      </div>
-                  </div>
-              </div>
-              <div class="weather-source has-padding">
-                  Wetterdaten von <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>
-              </div>
-          </div>
+          <p class="weather-source">
+            Wetterdaten von <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>
+          </p>
+        </div>
       </section>
 
       <section class="has-padding has-background-primary" id="community">
