@@ -78,6 +78,32 @@ section {
   min-width: 600px;
 }
 
+.run-notes {
+  margin-bottom: var(--pico-spacing);
+  padding: calc(var(--pico-spacing) / 2);
+  border: 2px solid var(--pico-primary);
+  border-radius: 4px;
+  background: var(--pico-card-sectioning-background-color);
+  color: var(--pico-color);
+}
+
+.run-notes[hidden] {
+  display: none;
+}
+
+.run-notes strong {
+  display: block;
+  margin-bottom: 0.5em;
+}
+
+.run-notes ul {
+  margin-bottom: 0;
+}
+
+.run-notes time {
+  font-weight: 600;
+}
+
 .run-stats {
   display: flex;
   justify-content: space-between;

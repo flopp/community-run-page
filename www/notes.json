@@ -1,0 +1,19 @@
+{
+  "night": [],
+  "community": [
+    {
+      "date": "2026-12-24",
+      "text": "Entfällt wegen Weihnachten 🧑‍🎄."
+    },
+    {
+      "date": "2026-12-31",
+      "text": "Entfällt wegen Silvester 🎉."
+    }
+  ],
+  "gueterbahnhof": [
+    {
+      "date": "2026-12-25",
+      "text": "Entfällt wegen Weihnachten 🧑‍🎄."
+    }
+  ]
+}

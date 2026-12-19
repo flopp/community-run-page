@@ -32,3 +32,25 @@ Examples of other cool pages:
 * https://runnersclub-bs.de/
 * https://rosiruns.de/ 
 + https://sundaymiles-erding.de/
+
+## Event notes
+
+Edit `www/notes.json` to add dated notes to the run cards. The top-level keys
+are the run IDs `night`, `community`, and `gueterbahnhof`; each key contains an
+array of notes with an ISO date and plain text:
+
+```json
+{
+  "night": [
+    {
+      "date": "2026-08-03",
+      "text": "Der Late Night Run Club am 3. August entfällt."
+    }
+  ],
+  "community": [],
+  "gueterbahnhof": []
+}
+```
+
+Notes dated today or later are shown on the corresponding card. Past notes are
+hidden. The file is included by both `make serve` and `make upload`.

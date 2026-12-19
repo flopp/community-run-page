@@ -234,6 +234,123 @@ async function loadWeather() {
 
 loadWeather();
 
+function isValidNoteDate(value) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+
+  const [year, month, day] = value.split("-").map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return (
+    date.getUTCFullYear() === year &&
+    date.getUTCMonth() === month - 1 &&
+    date.getUTCDate() === day
+  );
+}
+
+function formatNoteDate(value) {
+  return new Intl.DateTimeFormat("de-DE", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${value}T00:00:00Z`));
+}
+
+function getBerlinToday() {
+  const now = getBerlinDateParts(new Date());
+  return `${now.year}-${now.month}-${now.day}`;
+}
+
+function renderNotes(run, notes, today) {
+  const card = document.querySelector(`.run-card[data-run="${run.id}"]`);
+  const container = card ? card.querySelector(".run-notes") : null;
+  if (!container) return;
+
+  container.replaceChildren();
+  const currentNotes = notes
+    .filter((note) => note.date >= today)
+    .sort((a, b) => a.date.localeCompare(b.date));
+
+  if (currentNotes.length === 0) {
+    container.hidden = true;
+    return;
+  }
+
+  const heading = document.createElement("strong");
+  heading.textContent = "Aktuelle Hinweise";
+  const list = document.createElement("ul");
+
+  currentNotes.forEach((note) => {
+    const item = document.createElement("li");
+    const date = document.createElement("time");
+    date.dateTime = note.date;
+    date.textContent = formatNoteDate(note.date);
+    item.append(date, document.createTextNode(`: ${note.text}`));
+    list.append(item);
+  });
+
+  container.append(heading, list);
+  container.hidden = false;
+}
+
+async function loadNotes() {
+  const today = getBerlinToday();
+
+  try {
+    const response = await fetch("notes.json", { cache: "no-store" });
+    if (!response.ok) {
+      throw new Error(`notes.json returned ${response.status}`);
+    }
+
+    const notesByRun = await response.json();
+    if (
+      !notesByRun ||
+      typeof notesByRun !== "object" ||
+      Array.isArray(notesByRun)
+    ) {
+      throw new Error("notes.json must contain an object");
+    }
+
+    runs.forEach((run) => {
+      const notes = notesByRun[run.id] ?? [];
+      if (!Array.isArray(notes)) {
+        console.error(`Notes for ${run.id} must be an array.`);
+        renderNotes(run, [], today);
+        return;
+      }
+
+      const validNotes = notes.filter((note, index) => {
+        const valid =
+          note &&
+          typeof note === "object" &&
+          !Array.isArray(note) &&
+          typeof note.date === "string" &&
+          isValidNoteDate(note.date) &&
+          typeof note.text === "string" &&
+          note.text.trim().length > 0;
+
+        if (!valid) {
+          console.error(`Invalid note ${index} for ${run.id}.`);
+        }
+        return valid;
+      });
+
+      renderNotes(
+        run,
+        validNotes.map((note) => ({
+          date: note.date,
+          text: note.text.trim(),
+        })),
+        today,
+      );
+    });
+  } catch (error) {
+    console.error("Die Hinweise konnten nicht geladen werden.", error);
+    runs.forEach((run) => renderNotes(run, [], today));
+  }
+}
+
+loadNotes();
+
 document.querySelectorAll(".unfold-button").forEach((button) => {
   const content = document.getElementById(button.getAttribute("aria-controls"));
 

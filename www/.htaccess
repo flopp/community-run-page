@@ -1,4 +1,4 @@
-<FilesMatch "\.(html|css|js)$">
+<FilesMatch "\.(html|css|js|json)$">
     Header set Cache-Control "no-store, no-cache, must-revalidate"
     Header unset Expires
 </FilesMatch>
